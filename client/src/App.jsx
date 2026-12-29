@@ -1,5 +1,5 @@
 import { Suspense, lazy, useCallback, useEffect, useState } from 'react';
-import { NavLink, Route, Routes } from 'react-router-dom';
+import { NavLink, Route, Routes, useNavigate } from 'react-router-dom';
 import { api, hasToken, setToken } from './api.js';
 import { useApi } from './components.jsx';
 // Pages load only when opened (smaller first download; the charts library is only fetched for
@@ -146,6 +146,10 @@ const STAFF_NAV = [
 ];
 
 function StaffShell({ me, onLogout }) {
+  // Staff always start on their dashboard when they open the portal or sign in
+  // (even from an email link or a page left open last time). After that they move around freely.
+  const navigate = useNavigate();
+  useEffect(() => { navigate('/', { replace: true }); }, [navigate]);
   return (
     <div className="app">
       <Sidebar nav={STAFF_NAV} who={me.name} onLogout={onLogout} sub="Design studio" />
