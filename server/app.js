@@ -604,7 +604,7 @@ app.post('/api/designs/:id/pay', wrap((req, res) => {
   if (!(cur.fee > 0)) throw bad('This design has no fee');
   const date = isDate(req.body?.date) ? req.body.date : new Date().toLocaleDateString('en-CA');
   db.transaction(() => {
-    const t = insert('transactions', { date, type: 'out', category: 'Design', description: `Design: ${cur.title}${cur.assignee_name ? ' (' + cur.assignee_name + ')' : ''}`, amount: cur.fee });
+    const t = insert('transactions', { date, type: 'out', category: 'Design', description: `Design: ${cur.assignee_name || cur.title}`, amount: cur.fee });
     update('designs', cur.id, { transaction_id: t.id });
   })();
   res.json({ ok: true });
