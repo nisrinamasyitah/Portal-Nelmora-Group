@@ -33,7 +33,7 @@ function eventDates(start, end) {
 
 // The design cell: title, then tidy lines underneath (event · dates, receipt / payment note, file, note).
 export function DesignCell({ d, showStaffNote }) {
-  const payment = d.paid ? (d.paid_note || (d.transaction_id ? 'Recorded in Cash flow (Design)' : '')) : '';
+  const payment = d.paid ? (d.paid_note || (d.transaction_id ? 'Recorded in Cash flow (Worker / helper)' : '')) : '';
   return (
     <>
       <b>{d.title}</b>

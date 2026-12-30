@@ -71,7 +71,7 @@ function PayModal({ design, onClose }) {
   return (
     <FormModal title={`Pay · ${design.title}`} saveLabel={`Pay ${rm(design.fee)}`} onClose={onClose}
       onSave={() => api(`/designs/${design.id}/pay`, { method: 'POST', body: { date } })}>
-      <p className="muted small" style={{ marginBottom: 12 }}>Adds {rm(design.fee)} to Cash flow as money out (category "Design"), and it counts as a cost in the Monthly report.</p>
+      <p className="muted small" style={{ marginBottom: 12 }}>Adds {rm(design.fee)} to Cash flow as money out (category "Worker / helper"), and it counts as a cost in the Monthly report.</p>
       <Field label="Paid on"><input type="date" value={date} onChange={(e) => setDate(e.target.value)} required /></Field>
     </FormModal>
   );
@@ -137,7 +137,7 @@ export default function Designs() {
                     <td className="right nowrap">
                       {d.status !== 'done' && d.assignee_id && <button className="link" onClick={async () => { try { const r = await api(`/designs/${d.id}/notify`, { method: 'POST' }); setEmailNote({ ...r.email, title: d.title }); } catch (e) { setEmailNote({ sent: false, reason: e.message, title: d.title }); } }}>Email again</button>}
                       {d.status === 'done' && !d.paid && <button className="link" onClick={() => setModal({ t: 'pay', d })}>Pay</button>}
-                      {d.paid && <button className="link" onClick={async () => (await confirmDelete(d.paid_outside ? 'Mark this design as not paid?' : 'Undo this payment? The "Design" entry is removed from Cash flow.', () => api(`/designs/${d.id}/unpay`, { method: 'POST' }))) && designs.reload()}>Undo pay</button>}
+                      {d.paid && <button className="link" onClick={async () => (await confirmDelete(d.paid_outside ? 'Mark this design as not paid?' : 'Undo this payment? The entry is removed from Cash flow.', () => api(`/designs/${d.id}/unpay`, { method: 'POST' }))) && designs.reload()}>Undo pay</button>}
                       <button className="link" onClick={() => setModal({ t: 'edit', d })}>Edit</button>
                       {!d.paid && <button className="link danger" onClick={async () => (await confirmDelete(`Delete "${d.title}"?`, () => api(`/designs/${d.id}`, { method: 'DELETE' }))) && designs.reload()}>Delete</button>}
                     </td>

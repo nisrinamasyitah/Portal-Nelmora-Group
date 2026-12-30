@@ -1,5 +1,5 @@
 import { Suspense, lazy, useCallback, useEffect, useState } from 'react';
-import { NavLink, Route, Routes, useNavigate } from 'react-router-dom';
+import { NavLink, Navigate, Route, Routes, useNavigate } from 'react-router-dom';
 import { api, hasToken, setToken } from './api.js';
 import { useApi } from './components.jsx';
 // Pages load only when opened (smaller first download; the charts library is only fetched for
@@ -161,7 +161,8 @@ function StaffShell({ me, onLogout }) {
           <Route path="/stock" element={<StaffStock />} />
           <Route path="/events" element={<StaffEvents />} />
           <Route path="/account" element={<MyAccount me={me} onLogout={onLogout} />} />
-          <Route path="*" element={<p className="muted">Page not found.</p>} />
+          {/* Owner-only pages (e.g. /cashflow) or unknown links: back to her dashboard. */}
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
         </Suspense>
       </main>
@@ -230,7 +231,8 @@ function Shell({ onLogout, who, me }) {
           <Route path="/costing/:id" element={<CostingSheet />} />
           <Route path="/reports" element={<Reports />} />
           <Route path="/settings" element={<Settings onLogout={onLogout} />} />
-          <Route path="*" element={<p className="muted">Page not found.</p>} />
+          {/* Unknown links (e.g. a staff page like /account left open): back to the dashboard. */}
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
         </Suspense>
       </main>

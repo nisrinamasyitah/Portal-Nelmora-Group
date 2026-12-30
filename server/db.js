@@ -115,7 +115,7 @@ CREATE TABLE IF NOT EXISTS users (
 
 -- Design jobs (posters etc.). The owner assigns them; the designer updates status and file link.
 -- fee is fixed when the job is created (default RM20 + 6%), so changing the default later doesn't rewrite old jobs.
--- Paying a job adds a "Design" cash-out entry (transaction_id); deleting that entry makes the job unpaid again.
+-- Paying a job adds a "Worker / helper" cash-out entry (transaction_id); deleting that entry makes the job unpaid again.
 CREATE TABLE IF NOT EXISTS designs (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   title TEXT NOT NULL,

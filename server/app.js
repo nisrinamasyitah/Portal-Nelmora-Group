@@ -595,7 +595,7 @@ app.put('/api/designs/:id', wrap((req, res) => {
   const email = req.user.role === 'owner' && row.assignee_id && row.assignee_id !== cur.assignee_id ? notifyAssignee(row) : null;
   res.json({ ...row, email });
 }));
-// Pay: adds a "Design" cash-out entry (shows in Cash flow and Monthly report as a cost).
+// Pay: adds a "Worker / helper" cash-out entry (designers like Amira are always workers) (shows in Cash flow and Monthly report as a cost).
 app.post('/api/designs/:id/pay', wrap((req, res) => {
   ownerOnly(req);
   const cur = db.prepare(`${DESIGN_SQL} WHERE d.id = ?`).get(req.params.id);
@@ -604,7 +604,7 @@ app.post('/api/designs/:id/pay', wrap((req, res) => {
   if (!(cur.fee > 0)) throw bad('This design has no fee');
   const date = isDate(req.body?.date) ? req.body.date : new Date().toLocaleDateString('en-CA');
   db.transaction(() => {
-    const t = insert('transactions', { date, type: 'out', category: 'Design', description: `Design: ${cur.assignee_name || cur.title}`, amount: cur.fee });
+    const t = insert('transactions', { date, type: 'out', category: 'Worker / helper', description: `Design: ${cur.assignee_name || cur.title}`, amount: cur.fee });
     update('designs', cur.id, { transaction_id: t.id });
   })();
   res.json({ ok: true });
